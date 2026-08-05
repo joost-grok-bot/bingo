@@ -143,10 +143,14 @@ ws.addEventListener("message", (ev) => {
 
                 if (playerCard && marks && !isNaN(num)) {
                     const isOnCard = playerCard.some(row => row.includes(num));
-                    const isDrawn = drawnNumbers.includes(num);
 
-                    if (!marks.includes(num) && isOnCard && isDrawn) {
-                        marks.push(num);
+                    if (isOnCard) {
+                        const idx = marks.indexOf(num);
+                        if (idx > -1) {
+                            marks.splice(idx, 1);
+                        } else {
+                            marks.push(num);
+                        }
                     }
                 }
             }
